@@ -1,0 +1,932 @@
+{
+  "app": "MoonUi",
+  "origin": "moonui-origin-syntax-3.8.3",
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-25",
+  "latestVersion": "3.8.3",
+  "minVersion": "3.8.3",
+  "updateNotes": "Remote catalog: new templates, palettes, hover presets and themes can ship from this file without a plugin update.",
+  "templates": [
+    {
+      "name": "PriceRow"
+    },
+    {
+      "name": "Head"
+    },
+    {
+      "name": "RewardRow"
+    },
+    {
+      "name": "Buttons Pack",
+      "category": "Packs",
+      "icon": "smartbutton",
+      "description": "Primary, secondary, danger, outline, ghost and icon buttons"
+    },
+    {
+      "name": "Cards Pack",
+      "category": "Packs",
+      "icon": "viewmodule",
+      "description": "Profile, item and price cards with actions"
+    },
+    {
+      "name": "Bars Pack",
+      "category": "Packs",
+      "icon": "chart",
+      "description": "Health, XP and loading bars with fills and values"
+    },
+    {
+      "name": "Menus Pack",
+      "category": "Packs",
+      "icon": "list",
+      "description": "Top bar, side menu and bottom navigation"
+    },
+    {
+      "name": "Shop UI",
+      "category": "Windows",
+      "icon": "shop",
+      "description": "Shop window with item grid and buy buttons"
+    },
+    {
+      "name": "Inventory Grid",
+      "category": "Windows",
+      "icon": "box",
+      "description": "20 slots with icons and stack counts"
+    },
+    {
+      "name": "Dialogue Box",
+      "category": "Windows",
+      "icon": "chat",
+      "description": "Speaker, avatar, text and next button"
+    },
+    {
+      "name": "Notification Toast",
+      "category": "Windows",
+      "icon": "check_circle",
+      "description": "Reward toast with timer bar"
+    },
+    {
+      "name": "Settings Panel",
+      "category": "Windows",
+      "icon": "settings",
+      "description": "Toggle and slider setting rows"
+    },
+    {
+      "name": "Leaderboard",
+      "category": "Windows",
+      "icon": "trophy",
+      "description": "Ranked player rows with scores"
+    },
+    {
+      "name": "Currency Pill",
+      "category": "HUD",
+      "icon": "wallet",
+      "description": "Coin amount pill with shop shortcut"
+    },
+    {
+      "name": "Quest Tracker",
+      "category": "HUD",
+      "icon": "flag",
+      "description": "Objective, progress and reward"
+    },
+    {
+      "name": "Daily Rewards",
+      "category": "Windows",
+      "icon": "clock",
+      "description": "7 day claim grid, streak and claim button"
+    },
+    {
+      "name": "Codes Window",
+      "category": "Windows",
+      "icon": "code",
+      "description": "Code input, redeem button and redeemed list"
+    },
+    {
+      "name": "Lucky Wheel",
+      "category": "Windows",
+      "icon": "casino",
+      "description": "Prize wheel with hub, pointer and spin button"
+    },
+    {
+      "name": "Skill Tree",
+      "category": "Windows",
+      "icon": "hub",
+      "description": "Honeycomb nodes, links, points and unlock"
+    },
+    {
+      "name": "Limited Store",
+      "category": "Windows",
+      "icon": "timer",
+      "description": "Limited cards with rarity, price and stock"
+    },
+    {
+      "name": "Donation Board",
+      "category": "Windows",
+      "icon": "heart",
+      "description": "Goal bar, top donors and amount chips"
+    },
+    {
+      "name": "Nametag",
+      "category": "HUD",
+      "icon": "person",
+      "description": "Name, VIP badge, title and health bar"
+    },
+    {
+      "name": "Reward Reveal",
+      "category": "Windows",
+      "icon": "star",
+      "description": "Glow ring, rarity badge and claim buttons"
+    },
+    {
+      "name": "Product Cards Pack",
+      "category": "Packs",
+      "icon": "shop",
+      "description": "Chunky product cards with tags and prices"
+    },
+    {
+      "name": "Rarity Tabs Pack",
+      "category": "Packs",
+      "icon": "palette",
+      "description": "Common to Cosmic rarity tabs and item panel"
+    },
+    {
+      "name": "Window Pack",
+      "category": "Packs",
+      "icon": "frame",
+      "description": "Plain, accent-title and footer window variants"
+    },
+    {
+      "name": "Main Menu",
+      "category": "Screens",
+      "icon": "home",
+      "description": "Full ScreenGui menu with logo and buttons"
+    },
+    {
+      "name": "HUD",
+      "category": "Screens",
+      "icon": "heart",
+      "description": "Health/XP, currency, quest and bottom nav"
+    },
+    {
+      "name": "Shop Screen",
+      "category": "Screens",
+      "icon": "shop",
+      "description": "Dimmed screen with the shop window"
+    },
+    {
+      "name": "Pause Menu",
+      "category": "Screens",
+      "icon": "pause",
+      "description": "Dimmed pause panel with actions"
+    }
+  ],
+  "palettes": [
+    {
+      "name": "Purple",
+      "accent": "126, 67, 255"
+    },
+    {
+      "name": "Blue",
+      "accent": "80, 180, 255"
+    },
+    {
+      "name": "Pink",
+      "accent": "255, 110, 200"
+    },
+    {
+      "name": "Green",
+      "accent": "112, 255, 145"
+    },
+    {
+      "name": "Orange",
+      "accent": "255, 140, 90"
+    }
+  ],
+  "hoverPresets": [
+    {
+      "name": "LiftScale",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Scale",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Shrink",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Lift",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Press",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "MagneticHover",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "ParallaxFollow",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Wave",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Breathe",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Float",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Jelly",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Sway",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "HeartbeatPulse",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "BounceIdle",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "TiltCard",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Mobile",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Smart",
+      "category": "Movement",
+      "kind": "Preset",
+      "icon": "bolt"
+    },
+    {
+      "name": "Glow",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "PulseGlow",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "ShadowDepth",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "Underline",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "CenterLine",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "ColorShift",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "GradientSlide",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "GradientCycle",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "ShineSweep",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "RippleClick",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "Sound",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "IconWiggle",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "SpinIcon",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "TextGrow",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "BorderBeam",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "Spotlight",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "CornerBrackets",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "FillSweep",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "Skeleton",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "FocusRing",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "NeonFlicker",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "Hologram",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "InnerGlow",
+      "category": "Decoration",
+      "kind": "Preset",
+      "icon": "palette"
+    },
+    {
+      "name": "TextRainbow",
+      "category": "Text",
+      "kind": "Preset",
+      "icon": "code"
+    },
+    {
+      "name": "LetterWave",
+      "category": "Text",
+      "kind": "Preset",
+      "icon": "code"
+    },
+    {
+      "name": "LetterBounce",
+      "category": "Text",
+      "kind": "Preset",
+      "icon": "code"
+    },
+    {
+      "name": "LetterRainbow",
+      "category": "Text",
+      "kind": "Preset",
+      "icon": "code"
+    },
+    {
+      "name": "Marquee",
+      "category": "Text",
+      "kind": "Preset",
+      "icon": "code"
+    },
+    {
+      "name": "LongPress",
+      "category": "Interaction",
+      "kind": "Preset",
+      "icon": "play"
+    },
+    {
+      "name": "Tooltip",
+      "category": "Interaction",
+      "kind": "Preset",
+      "icon": "play"
+    },
+    {
+      "name": "Confetti",
+      "category": "Interaction",
+      "kind": "Preset",
+      "icon": "play"
+    },
+    {
+      "name": "Spinner",
+      "category": "Interaction",
+      "kind": "Preset",
+      "icon": "play"
+    },
+    {
+      "name": "Draggable",
+      "category": "Interaction",
+      "kind": "Preset",
+      "icon": "play"
+    },
+    {
+      "name": "shake",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "pop",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "burst",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "flash",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "enter",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "enterGroup",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "exit",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "countUp",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "typewriter",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "cooldown",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "progress",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "scrambleText",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "comboPop",
+      "category": "One-shot",
+      "kind": "Helper",
+      "icon": "rocket"
+    },
+    {
+      "name": "easing",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "cubicBezier",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "steps",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "tweenValue",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "tweenColor",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "tweenVector2",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "tweenUDim2",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "springValue",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "delayCall",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "repeatCall",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "timeline",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "sequence",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "parallel",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "keyframes",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "moveAlong",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "orbit",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "stagger",
+      "category": "Engine",
+      "kind": "Helper",
+      "icon": "curves"
+    },
+    {
+      "name": "sparkles",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "hearts",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "stars",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "ringPulse",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "fireworks",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "coinFly",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "floatingText",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "rarityReveal",
+      "category": "Particles",
+      "kind": "Helper",
+      "icon": "bolt"
+    },
+    {
+      "name": "swipeable",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "toggle",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "slider",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "tabs",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "accordion",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "carousel",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "modal",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "drawer",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "toast",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "healthBar",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "xpBar",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "flipCard",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "customCursor",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "cursorTrail",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "scrollParallax",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "fadeOnScroll",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "smoothScrollTo",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "blurTo",
+      "category": "Menus",
+      "kind": "Helper",
+      "icon": "grid"
+    },
+    {
+      "name": "fovTo",
+      "category": "Camera",
+      "kind": "Helper",
+      "icon": "camera"
+    },
+    {
+      "name": "fovPunch",
+      "category": "Camera",
+      "kind": "Helper",
+      "icon": "camera"
+    },
+    {
+      "name": "quick",
+      "category": "Bundles",
+      "kind": "Helper",
+      "icon": "modules"
+    },
+    {
+      "name": "applyStyle",
+      "category": "Bundles",
+      "kind": "Helper",
+      "icon": "modules"
+    },
+    {
+      "name": "applyTo",
+      "category": "Bundles",
+      "kind": "Helper",
+      "icon": "modules"
+    },
+    {
+      "name": "attach",
+      "category": "Bundles",
+      "kind": "Helper",
+      "icon": "modules"
+    },
+    {
+      "name": "detach",
+      "category": "Bundles",
+      "kind": "Helper",
+      "icon": "modules"
+    },
+    {
+      "name": "detachPreset",
+      "category": "Bundles",
+      "kind": "Helper",
+      "icon": "modules"
+    },
+    {
+      "name": "defineStyle",
+      "category": "Bundles",
+      "kind": "Helper",
+      "icon": "modules"
+    },
+    {
+      "name": "Premium",
+      "category": "Styles",
+      "kind": "Style",
+      "icon": "bolt"
+    },
+    {
+      "name": "Lite",
+      "category": "Styles",
+      "kind": "Style",
+      "icon": "bolt"
+    },
+    {
+      "name": "SmartPremium",
+      "category": "Styles",
+      "kind": "Style",
+      "icon": "bolt"
+    }
+  ],
+  "themes": [
+    {
+      "name": "Blob",
+      "surface": "Blob"
+    },
+    {
+      "name": "Midnight",
+      "surface": "Midnight"
+    },
+    {
+      "name": "Graphite",
+      "surface": "Graphite"
+    },
+    {
+      "name": "Slate",
+      "surface": "Slate"
+    }
+  ]
+}
