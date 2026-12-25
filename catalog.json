@@ -1,11 +1,11 @@
 {
   "app": "MoonUi",
-  "origin": "moonui-origin-syntax-3.8.3",
+  "origin": "moonui-origin-syntax-3.8.5",
   "schemaVersion": 1,
   "catalogVersion": "2026-12-25",
-  "latestVersion": "3.8.3",
+  "latestVersion": "3.8.5",
   "minVersion": "3.8.3",
-  "updateNotes": "Remote catalog: new templates, palettes, hover presets and themes can ship from this file without a plugin update.",
+  "updateNotes": "Premium sections unlock while this catalog loads: HoverFX, templates, Custom Icons and the designer tools. Turn Remote catalog off and they lock.",
   "templates": [
     {
       "name": "PriceRow"
