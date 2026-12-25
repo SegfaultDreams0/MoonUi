@@ -1,4 +1,5 @@
 # MoonUi BETA
+- v3.8.15-beta: hovering a button no longer breaks the layout. The hover scale only grows the inner visual now: the button box keeps its anchor, position and size, so Props Apply pills stay in their row instead of overlapping the inputs above, and auto-sized buttons no longer shrink a little on every hover.
 - v3.8.14-beta: the header BETA pill is smaller now, 56 by 18 with smaller dot and letters, same dark glass badge style. Everything else stays the same beta basics.
 - v3.8.13-beta: the header BETA pill now matches the supplied badge exactly: dark glass fill, slightly square corners, a violet to pink gradient border, a haloed gradient dot and spaced light pink BETA letters. Everything else stays the same beta basics.
 - v3.8.12-beta: the BETA pill in the header is dark glass now. Deep violet fill, a thin violet to pink gradient edge, a small gradient dot and light pink bold text, replacing the filled violet gradient pill. Everything else stays the same beta basics.
