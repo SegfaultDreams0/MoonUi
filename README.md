@@ -1,4 +1,5 @@
 # MoonUi BETA
+- v3.8.21-beta: 38 more Open Use game icons seeded into Custom Icons (207 total), Food and Materials categories, and Custom Icons now shows in beta Assets.
 - v3.8.20-beta: Effects / Halftones now apply as seeded Open Use Image textures (the twelve patterns uploaded to Creator and made Open Use), so the effect is one ImageLabel clipped inside the selected frame instead of hundreds of native dots. The procedural dot path stays as fallback for any pattern without an ImageId, and Remove Halftone still clears it in one undo step.
 - v3.8.19-beta: Effects / Halftones in Create. Twelve original halftone patterns (radial circle, square and diamond, fades, corners, diagonal, wave, rings and dense grid) apply to the selected frame as native dots, with Remove Halftone to clear them. Matching PNGs are generated locally in effects/halftones for Creator upload.
 - v3.8.18-beta: deselecting the frame now hides everything together. When the selection is removed and the pointer is away from the floating editor, the bar, any open popover like Insert Icon, and the Properties panel all disappear. Clicking the bar itself still keeps it, so its buttons keep working.
