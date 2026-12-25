@@ -1,4 +1,5 @@
 # MoonUi BETA
+- v3.8.13-beta: the header BETA pill now matches the supplied badge exactly: dark glass fill, slightly square corners, a violet to pink gradient border, a haloed gradient dot and spaced light pink BETA letters. Everything else stays the same beta basics.
 - v3.8.12-beta: the BETA pill in the header is dark glass now. Deep violet fill, a thin violet to pink gradient edge, a small gradient dot and light pink bold text, replacing the filled violet gradient pill. Everything else stays the same beta basics.
 - v3.8.11-beta: locked sections do not appear at all in the beta. No Full version cards or notices anywhere; the panel only shows the normal beta basics (Create basics, Assets icons, basic Tools, Props), and the command palette stays clean.
 - v3.8.10-beta: the BETA pill in the header is now a clean Blob-style violet gradient pill with white bold text, a soft edge and a subtle glow, replacing the flat accent chip.
