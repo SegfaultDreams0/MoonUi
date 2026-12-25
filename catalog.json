@@ -1,9 +1,9 @@
 {
   "app": "MoonUi",
-  "origin": "moonui-origin-syntax-3.8.7",
+  "origin": "moonui-origin-syntax-3.8.8",
   "schemaVersion": 1,
   "catalogVersion": "2026-12-25",
-  "latestVersion": "3.8.7",
+  "latestVersion": "3.8.8",
   "minVersion": "3.8.3",
   "updateNotes": "Premium sections unlock while this catalog loads: HoverFX, templates, Custom Icons and the designer tools. Turn Remote catalog off and they lock.",
   "templates": [
