@@ -1,11 +1,11 @@
 {
   "app": "MoonUi",
-  "origin": "moonui-origin-syntax-3.8.19-beta",
+  "origin": "moonui-origin-syntax-3.8.20-beta",
   "schemaVersion": 1,
   "catalogVersion": "2026-12-25",
-  "latestVersion": "3.8.19-beta",
+  "latestVersion": "3.8.20-beta",
   "minVersion": "3.8.3",
-  "updateNotes": "MoonUi beta, not the full release: deselecting the frame hides the floating bar, popovers and Properties together, while clicking the bar itself keeps it working. Locked sections do not appear at all and the panel only shows the normal beta basics.",
+  "updateNotes": "MoonUi beta, not the full release: Effects / Halftones now apply as seeded Open Use Image textures, with the procedural native-dot path kept as fallback. Locked sections do not appear at all and the panel only shows the normal beta basics.",
   "templates": [
     {
       "name": "PriceRow"
