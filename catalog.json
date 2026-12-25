@@ -1,11 +1,11 @@
 {
   "app": "MoonUi",
-  "origin": "moonui-origin-syntax-3.8.11-beta",
+  "origin": "moonui-origin-syntax-3.8.12-beta",
   "schemaVersion": 1,
   "catalogVersion": "2026-12-25",
-  "latestVersion": "3.8.11-beta",
+  "latestVersion": "3.8.12-beta",
   "minVersion": "3.8.3",
-  "updateNotes": "MoonUi beta, not the full release: locked sections no longer appear at all, the panel only shows the normal beta basics. Hover and Code tabs are gone. Settings has Beta Feedback for what is good and what is not.",
+  "updateNotes": "MoonUi beta, not the full release: the header BETA pill is dark glass now, deep violet with a violet to pink gradient edge, a small gradient dot and light pink text. Locked sections do not appear at all and the panel only shows the normal beta basics.",
   "templates": [
     {
       "name": "PriceRow"
