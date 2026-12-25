@@ -1,11 +1,11 @@
 {
   "app": "MoonUi",
-  "origin": "moonui-origin-syntax-3.8.9-beta",
+  "origin": "moonui-origin-syntax-3.8.10-beta",
   "schemaVersion": 1,
   "catalogVersion": "2026-12-25",
-  "latestVersion": "3.8.9-beta",
+  "latestVersion": "3.8.10-beta",
   "minVersion": "3.8.3",
-  "updateNotes": "MoonUi beta, not the full release: Hover and Code tabs are gone and most premium sections stay locked in beta. Create basics, Assets icons, basic Tools and Props stay. Settings has Beta Feedback for what is good and what is not.",
+  "updateNotes": "MoonUi beta, not the full release: cleaner violet gradient BETA pill in the header. Hover and Code tabs are gone and most premium sections stay locked in beta. Create basics, Assets icons, basic Tools and Props stay. Settings has Beta Feedback for what is good and what is not.",
   "templates": [
     {
       "name": "PriceRow"
