@@ -1,9 +1,9 @@
 {
   "app": "MoonUi",
-  "origin": "moonui-origin-syntax-3.8.15-beta",
+  "origin": "moonui-origin-syntax-3.8.16-beta",
   "schemaVersion": 1,
   "catalogVersion": "2026-12-25",
-  "latestVersion": "3.8.15-beta",
+  "latestVersion": "3.8.16-beta",
   "minVersion": "3.8.3",
   "updateNotes": "MoonUi beta, not the full release: the header BETA pill is smaller now, same dark glass badge style with gradient border, dot and spaced light pink BETA letters. Locked sections do not appear at all and the panel only shows the normal beta basics.",
   "templates": [
