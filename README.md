@@ -1,61 +1,131 @@
 <p align="center">
-  <img src="logo/banner.svg" alt="MoonUi" width="100%">
+  <img src="logo/banner.svg" alt="MoonUi — a Roblox Studio UI editor by Syntax" width="100%">
 </p>
 
-<h1 align="center">MoonUi</h1>
-
 <p align="center">
-  a Roblox Studio plugin for building game UI without leaving the viewport
+  <b>build game UI without leaving the viewport</b>
   <br>
-  by <b>Syntax</b> · beta
+  one dark panel next to your selection, every edit a single <kbd>Ctrl</kbd>+<kbd>Z</kbd> step
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.8.22--beta-7e43ff" alt="version">
-  <img src="https://img.shields.io/badge/Studio-plugin-17102a" alt="Roblox Studio plugin">
-  <img src="https://img.shields.io/badge/icons-258%20custom-ec4899" alt="258 custom icons">
+  <img src="https://img.shields.io/badge/version-3.8.22--beta-7e43ff?style=for-the-badge" alt="version 3.8.22-beta">
+  <img src="https://img.shields.io/badge/Roblox_Studio-plugin-17102a?style=for-the-badge" alt="Roblox Studio plugin">
+  <img src="https://img.shields.io/badge/custom_icons-258-ec4899?style=for-the-badge" alt="258 custom icons">
+  <img src="https://img.shields.io/badge/Material_Symbols-3%2C145-c026d3?style=for-the-badge" alt="3,145 Material Symbols">
 </p>
 
----
+<p align="center">
+  <a href="#inside-the-beta">inside the beta</a> ·
+  <a href="#the-icon-library">icon library</a> ·
+  <a href="#install">install</a> ·
+  <a href="#shortcuts">shortcuts</a> ·
+  <a href="#settings-and-feedback">settings</a> ·
+  <a href="#limits">limits</a>
+</p>
 
-MoonUi puts the everyday UI work in one dark panel next to your selection. insert a ready-made screen, search an icon, fix the anchor, nudge the position, and keep going, with every edit landing as a single Ctrl+Z step.
+<p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
-this is the beta, so it keeps the basics and leaves the rest out on purpose. what you see in the panel is what works.
+MoonUi puts the everyday UI work in one place. insert a ready-made screen, search an icon, fix the anchor, nudge the position, and keep going, without digging through Explorer for every small change.
+
+> [!NOTE]
+> this is the **beta**, so it keeps the basics and leaves the rest out on purpose. what you see in the panel is what works, nothing sits behind a locked notice.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>☾ &nbsp;around your element, never over it</h3>
+      select a frame and the floating editor follows it, a small bar with pinned tools and a properties panel that sit beside the element so you can still see what you are editing. clear the selection and the whole thing goes away.
+    </td>
+    <td width="50%" valign="top">
+      <h3>✦ &nbsp;everything updates live</h3>
+      position, size, anchor, rotation and the rest stay in sync as the object changes in Studio, and the panel scales with its dock the way a Studio panel should.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>✦ &nbsp;one undo per edit</h3>
+      inserts, applies and fixes each land as a single waypoint, so one <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back exactly the thing you just did.
+    </td>
+    <td width="50%" valign="top">
+      <h3>☾ &nbsp;dark, quiet, out of the way</h3>
+      a dark glass panel with a violet accent, swipe between tabs, a short loading splash, and settings for accent, surface, density and motion that persist between sessions.
+    </td>
+  </tr>
+</table>
+
+<p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
 ## inside the beta
 
-**Create** holds the starter packs, buttons, cards and currency rows, plus halftone effects you can drop over a frame and remove again in one undo step.
+| tab | what lives there | reach for it when |
+|---|---|---|
+| **Create** | starter packs, buttons, cards, currency rows, halftone effects you can drop over a frame and remove in one undo step | you need a screen started, not a blank frame |
+| **Assets** | the icon library, insert options and the color palette | a button needs a glyph, or an image needs swapping |
+| **Tools** | batch rename, stroke, shadow, corner radius, snap, nudge, scale conversion and the other small fixes | the layout is almost right and one thing is off |
+| **Props** | live editing of the selected object, position, size, anchor point, rotation, layout order, zindex, visibility | you are tuning numbers and want them to move as you type |
 
-**Assets** is the icon library. 3,145 Material Symbols in Round and Regular, searchable with game words like `coins` or `quest`, and 258 custom game icons across food, materials, Halloween, Christmas, Valentine and events. pick a tile, then insert it or apply it to the image you already have selected.
+## the icon library
 
-**Tools** covers the fixes you reach for while building, batch rename, stroke, shadow, corner radius, snap, nudge and scale conversion among them.
+**3,145 Material Symbols** in Round and Regular, searchable with game words, so `coins`, `quest` or `sword` find the right glyph even when the official name is something else. pick a tile, then insert it or apply it to the image you already have selected.
 
-**Props** edits the selected object live, position, size, anchor point, rotation, layout order, zindex and visibility, with the values updating as the object changes in Studio.
+on top of that, **258 custom game icons** ship inside the plugin as Open Use images:
 
-select a frame in the viewport and the floating editor follows it, a small bar with pinned tools and a properties panel that sit around the element instead of covering it. clear the selection and the whole thing goes away.
+| shelf | what is on it |
+|---|---|
+| game icons | currency, weapons, warnings and the everyday game set |
+| **Food** | 18 icons, apple to wheat |
+| **Materials** | 20 icons, ingots, ores, stone and fabric |
+| **Halloween** | 11 icons, pumpkin, ghost, coffin and friends |
+| **Christmas** | 18 icons, tree, elf, gingerbread, snow |
+| **Valentine** | 12 icons, hearts in every state |
+| **Events** | 10 icons, disco ball, calendar, ribbon and more |
+
+<p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
 ## install
 
-1. in Studio, open the Plugins tab and choose Plugins Folder
-2. copy `MoonUi.rbxm` into that folder, and delete any older copy of the plugin there first so Studio does not load it twice
-3. restart Studio and press the MoonUi toolbar button
+| step | do this |
+|---|---|
+| **1** | in Studio, open the **Plugins** tab and choose **Plugins Folder** |
+| **2** | copy `MoonUi.rbxm` into that folder, deleting any older copy of the plugin there first so Studio does not load it twice |
+| **3** | restart Studio and press the **MoonUi** toolbar button |
 
-to uninstall, delete the file from the Plugins Folder and restart Studio. MoonUi writes nothing into your place except the UI you insert.
+> [!TIP]
+> to uninstall, delete the file from the Plugins Folder and restart Studio. MoonUi writes nothing into your place except the UI you insert.
+
+## shortcuts
+
+| keys | does |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>P</kbd> | command palette |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd> | icon search |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>4</kbd> | Create, Assets, Tools, Props |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> | floating editor |
+| <kbd>Ctrl</kbd>+<kbd>,</kbd> | settings |
+| <kbd>Alt</kbd>+<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> | nudge the selection |
 
 ## settings and feedback
 
-accent, surface, density and motion live in Settings and persist between sessions. the remote catalog toggle there controls the optional catalog read, and beta feedback sits in the same page, what is good and what is not, saved locally for you to copy and share.
+accent, surface, density and motion live in Settings and persist between sessions. the remote catalog toggle there controls the optional catalog read, on or off, nothing else to configure.
 
-shortcuts worth knowing: Ctrl+P command palette, Ctrl+K icon search, Ctrl+1 to Ctrl+4 tabs, Ctrl+Shift+F floating editor, Ctrl+, settings, Alt+Arrows nudge.
+beta feedback sits on the same page, **what is good** and **what is not**, saved locally as a draft you can copy and share. MoonUi sends nothing anywhere on its own.
+
+<p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
 ## limits
 
-the beta is a smaller build, not the full plugin with pieces locked behind notices. some icon artwork is referenced through existing public Roblox uploads, so an icon can break if its uploader removes it. the custom icons and halftones ship as Open Use images.
+> [!IMPORTANT]
+> the beta is a smaller build, not the full plugin with pieces locked away. some icon artwork is referenced through existing public Roblox uploads, so an icon can break if its uploader removes it. the custom icons and halftones ship as Open Use images, so they render on any account.
 
 ## license
 
-MoonUi is by Syntax, all rights reserved, see [LICENSE](LICENSE). third-party material keeps its own license, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+MoonUi is by **Syntax**, all rights reserved, see [LICENSE](LICENSE). third-party material keeps its own license, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+<p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
 <p align="center">
   <img src="logo/moon-leaf-logo-white.svg" alt="MoonUi logo" width="54">
+  <br>
+  <sub><b>MoonUi</b> · beta · by Syntax</sub>
 </p>
