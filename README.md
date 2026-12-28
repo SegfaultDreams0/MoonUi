@@ -1,6 +1,13 @@
 <p align="center">
-  <img src="logo/banner.svg" alt="MoonUi — a Roblox Studio UI editor by Syntax" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/moon-leaf-logo-white.svg">
+    <img src="logo/moon-leaf-logo-black.svg" alt="MoonUi logo" width="120">
+  </picture>
 </p>
+
+<h1 align="center">MoonUi</h1>
+
+<p align="center"><sub>beta · by Syntax</sub></p>
 
 <p align="center">
   <b>build game UI without leaving the viewport</b>
@@ -23,8 +30,6 @@
   <a href="#settings-and-feedback">settings</a> ·
   <a href="#limits">limits</a>
 </p>
-
-<p align="center"><img src="logo/stats.svg" alt="3,145 Material Symbols, 258 custom icons, 4 tabs, 1 undo per edit" width="100%"></p>
 
 MoonUi puts the everyday UI work in one place. insert a ready-made screen, search an icon, fix the anchor, nudge the position, and keep going, without digging through Explorer for every small change.
 
@@ -54,8 +59,6 @@ MoonUi puts the everyday UI work in one place. insert a ready-made screen, searc
   </tr>
 </table>
 
-<p align="center"><img src="logo/showcase.svg" alt="The MoonUi panel beside a selected frame, with the floating editor around it and properties to the side" width="100%"></p>
-
 ## a minute with MoonUi
 
 | | |
@@ -81,11 +84,9 @@ MoonUi puts the everyday UI work in one place. insert a ready-made screen, searc
 
 on top of that, **258 custom game icons** ship inside the plugin as Open Use images:
 
-<p align="center"><img src="logo/shelves.svg" alt="258 custom icons on seven shelves: game icons 169, Food 18, Materials 20, Halloween 11, Christmas 18, Valentine 12, Events 10" width="100%"></p>
-
 | shelf | what is on it |
 |---|---|
-| game icons | currency, weapons, warnings and the everyday game set |
+| **game icons** | 169 icons, currency, weapons, warnings and the everyday game set |
 | **Food** | 18 icons, apple to wheat |
 | **Materials** | 20 icons, ingots, ores, stone and fabric |
 | **Halloween** | 11 icons, pumpkin, ghost, coffin and friends |
@@ -137,7 +138,10 @@ MoonUi is by **Syntax**, all rights reserved, see [LICENSE](LICENSE). third-part
 <p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
 <p align="center">
-  <img src="logo/moon-leaf-logo-white.svg" alt="MoonUi logo" width="54">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/moon-leaf-logo-white.svg">
+    <img src="logo/moon-leaf-logo-black.svg" alt="MoonUi logo" width="40">
+  </picture>
   <br>
   <sub><b>MoonUi</b> · beta · by Syntax</sub>
 </p>
