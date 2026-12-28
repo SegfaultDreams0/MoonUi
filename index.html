@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoonUi — build game UI without leaving the viewport</title>
+<meta name="description" content="MoonUi is a dark Roblox Studio plugin by Syntax. one panel next to your selection, 3,145 Material Symbols, 258 custom game icons, every edit a single undo step.">
+<link rel="icon" href="logo/moon-leaf-logo-white.svg">
+<style>
+:root{
+  --bg:#0b0b0f; --panel:#14141b; --panel2:#191922; --line:#262633;
+  --text:#f4f2fa; --muted:#a7a3b8; --faint:#6e6a80;
+  --accent:#7e43ff; --accent2:#ec4899; --accent3:#c026d3;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,"Segoe UI",Inter,Roboto,sans-serif;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+/* ambient background */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.aurora i:nth-child(1){width:560px;height:560px;left:-140px;top:-180px;background:#3b1470;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:480px;height:480px;right:-160px;top:12%;background:#5b1039;animation:drift 27s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:420px;height:420px;left:38%;bottom:-220px;background:#1d0f45;animation:drift 31s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,60px) scale(1.15)}}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,11,15,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
+nav img{width:30px;height:30px}
+nav b{font-size:17px;letter-spacing:.02em}
+nav .pill{font-size:10px;font-weight:700;letter-spacing:.18em;padding:3px 8px;border-radius:5px;color:#f0abfc;border:1px solid rgba(236,72,153,.55);background:rgba(23,18,36,.8)}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--muted)}
+nav .links a{text-decoration:none;transition:color .2s}
+nav .links a:hover{color:#fff}
+@media(max-width:640px){nav .links{display:none}}
+
+/* hero */
+.hero{text-align:center;padding:96px 0 70px;position:relative}
+.hero .logo{width:132px;height:132px;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(0 18px 44px rgba(126,67,255,.45))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+.hero h1{font-size:clamp(56px,10vw,96px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 6px;
+  background:linear-gradient(100deg,#fff 20%,#c4b5fd 42%,#f0abfc 58%,#fff 80%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.hero .by{color:var(--faint);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.hero .tag{font-size:clamp(19px,3vw,25px);font-weight:650;margin:26px auto 10px;max-width:640px}
+.hero .sub{color:var(--muted);max-width:560px;margin:0 auto}
+.hero .cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:650;text-decoration:none;font-size:15px;transition:transform .18s,box-shadow .18s}
+.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent3));color:#fff;box-shadow:0 10px 30px rgba(126,67,255,.4)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(192,38,211,.45)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:#3d3d52}
+.badges{margin-top:38px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.badges span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:rgba(20,20,27,.75);padding:7px 14px;border-radius:999px}
+.badges b{color:#fff;font-variant-numeric:tabular-nums}
+.scroll-hint{margin-top:56px;color:var(--faint);font-size:12px;letter-spacing:.25em;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(7px);opacity:1}}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+section{padding:74px 0}
+h2{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.015em;margin-bottom:12px}
+.lede{color:var(--muted);max-width:640px;margin-bottom:38px}
+.divider{height:1px;border:0;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.5;margin:0 auto;max-width:1080px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(126,67,255,.6)}
+.stat .n{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+/* highlight cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,border-color .25s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(236,72,153,.5)}
+.card h3{font-size:18px;margin-bottom:8px}
+.card h3 .moon{color:#c4b5fd}
+.card p{color:var(--muted);font-size:15px}
+kbd{background:#23232f;border:1px solid #34344a;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font:12.5px ui-monospace,monospace;color:#e9e6f5}
+
+/* interactive panel mock */
+.showcase{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:start}
+@media(max-width:860px){.showcase{grid-template-columns:1fr}}
+.panel{background:#111118;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.panel .head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel .head img{width:22px;height:22px}
+.panel .head b{font-size:14px}
+.panel .head .pill{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.18em;padding:3px 7px;border-radius:4px;color:#f0abfc;border:1px solid rgba(236,72,153,.55)}
+.tabs{display:flex;gap:6px;padding:12px 12px 0}
+.tabs button{flex:1;background:transparent;border:1px solid transparent;color:var(--muted);font:600 13.5px inherit;padding:9px 0;border-radius:10px;cursor:pointer;transition:all .25s}
+.tabs button:hover{color:#fff}
+.tabs button.on{background:linear-gradient(120deg,rgba(126,67,255,.28),rgba(236,72,153,.22));color:#fff;border-color:rgba(126,67,255,.55)}
+.panel .body{padding:16px;min-height:308px;position:relative}
+.pane{position:absolute;inset:16px;opacity:0;transform:translateX(26px);pointer-events:none;transition:opacity .38s,transform .38s cubic-bezier(.2,.7,.2,1)}
+.pane.on{opacity:1;transform:none;pointer-events:auto;position:relative;inset:auto}
+.pane .row{display:flex;align-items:center;gap:10px;background:#191922;border:1px solid #23232f;border-radius:12px;padding:11px 13px;margin-bottom:9px;font-size:13.5px;transition:border-color .2s,transform .2s}
+.pane .row:hover{border-color:rgba(126,67,255,.6);transform:translateX(3px)}
+.pane .row small{margin-left:auto;color:var(--faint);font-size:12px}
+.pane .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(120deg,var(--accent),var(--accent2));flex:none}
+.pane .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pane .tile{aspect-ratio:1;background:#191922;border:1px solid #23232f;border-radius:12px;display:grid;place-items:center;font-size:19px;color:#c4b5fd;transition:transform .2s,border-color .2s;cursor:pointer}
+.pane .tile:hover{transform:scale(1.09) rotate(-2deg);border-color:rgba(236,72,153,.65);color:#f0abfc}
+.pane .search{background:#0d0d13;border:1px solid #23232f;border-radius:12px;padding:11px 14px;color:var(--faint);font-size:13.5px;margin-bottom:11px}
+.pane .search b{color:#fff;font-weight:600}
+.caret{display:inline-block;width:2px;height:14px;background:#f0abfc;vertical-align:-2px;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pane .field{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid #1e1e29;font-size:13.5px;color:var(--muted)}
+.pane .field b{color:#fff;font-variant-numeric:tabular-nums;font-weight:600}
+.panel .foot{padding:11px 16px;background:#000;color:var(--faint);font-size:11.5px;display:flex;justify-content:space-between}
+.showcase .copy h3{font-size:22px;margin-bottom:10px}
+.showcase .copy p{color:var(--muted);margin-bottom:16px}
+.accent-row{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13.5px;color:var(--muted)}
+.accent-row button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .2s,border-color .2s}
+.accent-row button:hover{transform:scale(1.18)}
+.accent-row button.on{border-color:#fff}
+
+/* shelves */
+.shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.shelf{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px 16px;cursor:pointer;transition:transform .25s,border-color .25s,opacity .3s}
+.shelf:hover{transform:translateY(-4px) rotate(-.6deg);border-color:rgba(126,67,255,.65)}
+.shelf .glyph{font-size:24px;color:#c4b5fd}
+.shelf b{display:block;margin:8px 0 2px;font-size:15px}
+.shelf span{color:var(--faint);font-size:13px}
+.shelf.dim{opacity:.25}
+.shelf-note{color:var(--muted);margin-top:18px;font-size:14.5px;min-height:24px}
+.shelf-note b{color:#f0abfc}
+
+/* marquee */
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);padding:8px 0}
+.marquee .track{display:flex;gap:14px;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{white-space:nowrap;color:var(--faint);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:7px 16px;background:rgba(20,20,27,.7)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* steps + shortcuts */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden}
+.step::before{counter-increment:step;content:counter(step);position:absolute;right:14px;top:2px;font-size:74px;font-weight:800;color:rgba(126,67,255,.14)}
+.step b{display:block;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px;position:relative}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.key{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(20,20,27,.8);border:1px solid var(--line);border-radius:14px;padding:15px 17px;font-size:14px;color:var(--muted);transition:border-color .2s,transform .2s}
+.key:hover{border-color:rgba(126,67,255,.6);transform:translateY(-2px)}
+
+.note{border:1px solid rgba(126,67,255,.45);background:rgba(126,67,255,.08);border-radius:var(--radius);padding:24px 26px;color:var(--muted)}
+.note b{color:#fff}
+
+footer{padding:64px 0 48px;text-align:center;color:var(--faint);font-size:13.5px}
+footer img{width:44px;height:44px;animation:float 6s ease-in-out infinite}
+footer .name{color:var(--muted);margin:12px 0 4px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:#fff}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<canvas id="stars"></canvas>
+
+<nav><div class="wrap">
+  <img src="logo/moon-leaf-logo-white.svg" alt="MoonUi logo">
+  <b>MoonUi</b><span class="pill">BETA</span>
+  <div class="links">
+    <a href="#inside">inside the beta</a><a href="#icons">icon library</a>
+    <a href="#install">install</a><a href="#shortcuts">shortcuts</a>
+    <a href="https://github.com/SegfaultDreams0/MoonUi">github</a>
+  </div>
+</div></nav>
+
+<header class="hero wrap">
+  <img class="logo" src="logo/moon-leaf-logo-white.svg" alt="MoonUi logo">
+  <h1>MoonUi</h1>
+  <p class="by">beta · by Syntax</p>
+  <p class="tag">build game UI without leaving the viewport</p>
+  <p class="sub">one dark panel next to your selection. insert a screen, search an icon, fix the anchor, nudge the position, and keep going — every edit a single <kbd>Ctrl</kbd>+<kbd>Z</kbd> step.</p>
+  <div class="cta">
+    <a class="btn primary" href="#install">install the beta</a>
+    <a class="btn ghost" href="#inside">see inside ↓</a>
+  </div>
+  <div class="badges">
+    <span>version <b>3.8.22-beta</b></span>
+    <span>Roblox Studio plugin</span>
+    <span><b data-count="258">0</b> custom icons</span>
+    <span><b data-count="3145">0</b> Material Symbols</span>
+  </div>
+  <p class="scroll-hint">scroll</p>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="stats">
+    <div class="stat reveal"><div class="n" data-count="3145">0</div><div class="l">Material Symbols, Round + Regular</div></div>
+    <div class="stat reveal d1"><div class="n" data-count="258">0</div><div class="l">custom game icons, Open Use</div></div>
+    <div class="stat reveal d2"><div class="n" data-count="4">0</div><div class="l">tabs, swipe between them</div></div>
+    <div class="stat reveal d3"><div class="n">1</div><div class="l">undo step per edit, always</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="reveal">around your element,<br>never over it</h2>
+  <p class="lede reveal">this is the beta, so it keeps the basics and leaves the rest out on purpose. what you see in the panel is what works — nothing sits behind a locked notice.</p>
+  <div class="cards">
+    <div class="card tilt reveal"><h3><span class="moon">☾</span> the floating editor</h3><p>select a frame and a small bar with pinned tools plus a properties panel follow it, sitting beside the element so you can still see what you are editing. clear the selection and the whole thing goes away.</p></div>
+    <div class="card tilt reveal d1"><h3><span class="moon">✦</span> everything updates live</h3><p>position, size, anchor and rotation stay in sync as the object changes in Studio, and the panel scales with its dock the way a Studio panel should.</p></div>
+    <div class="card tilt reveal"><h3><span class="moon">✦</span> one undo per edit</h3><p>inserts, applies and fixes each land as a single waypoint, so one <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back exactly the thing you just did.</p></div>
+    <div class="card tilt reveal d1"><h3><span class="moon">☾</span> dark, quiet, out of the way</h3><p>a dark glass panel with a violet accent, a short loading splash, and settings for accent, surface, density and motion that persist between sessions.</p></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="inside">
+  <h2 class="reveal">inside the beta</h2>
+  <p class="lede reveal">four tabs, each one a swipe away. try them — this little panel behaves like the real one.</p>
+  <div class="showcase">
+    <div class="panel reveal">
+      <div class="head"><img src="logo/moon-leaf-logo-white.svg" alt=""><b>MoonUi</b><span class="pill">BETA</span></div>
+      <div class="tabs" role="tablist">
+        <button class="on" data-tab="create">Create</button>
+        <button data-tab="assets">Assets</button>
+        <button data-tab="tools">Tools</button>
+        <button data-tab="props">Props</button>
+      </div>
+      <div class="body">
+        <div class="pane on" id="pane-create">
+          <div class="row"><span class="dot"></span>Buttons pack<small>starter</small></div>
+          <div class="row"><span class="dot"></span>Cards<small>starter</small></div>
+          <div class="row"><span class="dot"></span>Currency rows<small>starter</small></div>
+          <div class="row"><span class="dot"></span>Halftone effects<small>12 styles</small></div>
+          <div class="row"><span class="dot"></span>Quick screens<small>ready-made</small></div>
+        </div>
+        <div class="pane" id="pane-assets">
+          <div class="search">search icons… <b id="typed"></b><span class="caret"></span></div>
+          <div class="grid">
+            <div class="tile">☾</div><div class="tile">✦</div><div class="tile">♡</div><div class="tile">⚔</div>
+            <div class="tile">♛</div><div class="tile">⚙</div><div class="tile">♪</div><div class="tile">✿</div>
+            <div class="tile">☀</div><div class="tile">⚡</div><div class="tile">♞</div><div class="tile">✚</div>
+          </div>
+        </div>
+        <div class="pane" id="pane-tools">
+          <div class="row"><span class="dot"></span>Batch rename<small>selection</small></div>
+          <div class="row"><span class="dot"></span>Stroke + shadow<small>one undo</small></div>
+          <div class="row"><span class="dot"></span>Corner radius<small>slider</small></div>
+          <div class="row"><span class="dot"></span>Snap + nudge<small>alt + arrows</small></div>
+          <div class="row"><span class="dot"></span>Scale conversion<small>offset ⇄ scale</small></div>
+        </div>
+        <div class="pane" id="pane-props">
+          <div class="field"><span>Position</span><b id="f-pos">0.500, 0.500</b></div>
+          <div class="field"><span>Size</span><b id="f-size">320 × 180</b></div>
+          <div class="field"><span>AnchorPoint</span><b>0.5, 0.5</b></div>
+          <div class="field"><span>Rotation</span><b id="f-rot">0°</b></div>
+          <div class="field"><span>LayoutOrder</span><b>1</b></div>
+          <div class="field"><span>Visible</span><b>on</b></div>
+        </div>
+      </div>
+      <div class="foot"><span>MoonUi BETA</span><span>v3.8.22-beta</span></div>
+    </div>
+    <div class="copy reveal d1">
+      <h3 id="tab-title">Create — start from something, not a blank frame</h3>
+      <p id="tab-text">starter packs, buttons, cards and currency rows, plus halftone effects you can drop over a frame and remove in one undo step.</p>
+      <p>a minute with MoonUi: <b style="color:#fff">pick</b> a frame, <b style="color:#fff">change</b> what you came for, <b style="color:#fff">done</b> — clearing the selection makes the editor disappear.</p>
+      <div class="accent-row">try an accent
+        <button class="on" data-a="#7e43ff" data-b="#ec4899" style="background:linear-gradient(120deg,#7e43ff,#ec4899)" aria-label="violet pink"></button>
+        <button data-a="#2563eb" data-b="#06b6d4" style="background:linear-gradient(120deg,#2563eb,#06b6d4)" aria-label="blue cyan"></button>
+        <button data-a="#059669" data-b="#a3e635" style="background:linear-gradient(120deg,#059669,#a3e635)" aria-label="green lime"></button>
+        <button data-a="#f59e0b" data-b="#ef4444" style="background:linear-gradient(120deg,#f59e0b,#ef4444)" aria-label="amber red"></button>
+      </div>
+      <p style="font-size:13.5px;color:var(--faint)">accent, surface, density and motion live in Settings and persist between sessions — same idea, in the real panel.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="icons">
+  <h2 class="reveal">the icon library</h2>
+  <p class="lede reveal"><b style="color:#fff">3,145 Material Symbols</b> in Round and Regular, searchable with game words — <kbd>coins</kbd>, <kbd>quest</kbd> or <kbd>sword</kbd> find the right glyph even when the official name is something else. on top of that, <b style="color:#fff">258 custom game icons</b> ship inside the plugin as Open Use images. tap a shelf:</p>
+  <div class="shelf-grid" id="shelves"></div>
+  <p class="shelf-note" id="shelf-note">every shelf renders on any account, insert or apply to the image you already have selected.</p>
+</section>
+
+<div class="marquee reveal" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section id="install">
+  <h2 class="reveal">install</h2>
+  <p class="lede reveal">three steps, then press the MoonUi toolbar button in Studio.</p>
+  <div class="steps">
+    <div class="step reveal"><b>open the Plugins Folder</b><p>in Studio, open the <b style="color:#fff">Plugins</b> tab and choose <b style="color:#fff">Plugins Folder</b>.</p></div>
+    <div class="step reveal d1"><b>copy MoonUi.rbxm in</b><p>delete any older copy of the plugin there first, so Studio does not load it twice.</p></div>
+    <div class="step reveal d2"><b>restart Studio</b><p>press the <b style="color:#fff">MoonUi</b> toolbar button. to uninstall, delete the file and restart — MoonUi writes nothing into your place except the UI you insert.</p></div>
+  </div>
+</section>
+
+<section id="shortcuts">
+  <h2 class="reveal">shortcuts</h2>
+  <p class="lede reveal">the ones you will actually reach for.</p>
+  <div class="keys">
+    <div class="key reveal"><span>command palette</span><span><kbd>Ctrl</kbd>+<kbd>P</kbd></span></div>
+    <div class="key reveal d1"><span>icon search</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd></span></div>
+    <div class="key reveal d2"><span>Create · Assets · Tools · Props</span><span><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>4</kbd></span></div>
+    <div class="key reveal"><span>floating editor</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></span></div>
+    <div class="key reveal d1"><span>settings</span><span><kbd>Ctrl</kbd>+<kbd>,</kbd></span></div>
+    <div class="key reveal d2"><span>nudge the selection</span><span><kbd>Alt</kbd>+<kbd>←↑↓→</kbd></span></div>
+  </div>
+</section>
+
+<section>
+  <div class="note reveal">
+    <b>honest limits.</b> the beta is a smaller build, not the full plugin with pieces locked away. some icon artwork is referenced through existing public Roblox uploads, so an icon can break if its uploader removes it. the custom icons and halftones ship as Open Use images, so they render on any account. beta feedback — what is good, what is not — lives in Settings as a local draft you can copy and share; MoonUi sends nothing anywhere on its own.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="logo/moon-leaf-logo-white.svg" alt="MoonUi logo">
+  <p class="name"><b>MoonUi</b> · beta · by Syntax</p>
+  <p>all rights reserved · <a href="https://github.com/SegfaultDreams0/MoonUi">github</a> · <a href="LICENSE">license</a> · <a href="THIRD_PARTY_LICENSES.md">third-party licenses</a></p>
+</footer>
+
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* starfield */
+(() => {
+  const c = document.getElementById('stars'), x = c.getContext('2d');
+  let w, h, stars = [];
+  const size = () => {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    stars = Array.from({length: Math.min(150, w / 9)}, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.3 + .3, p: Math.random() * Math.PI * 2, s: .008 + Math.random() * .02
+    }));
+  };
+  size(); addEventListener('resize', size);
+  (function draw() {
+    x.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      s.p += s.s;
+      x.globalAlpha = .25 + Math.abs(Math.sin(s.p)) * .65;
+      x.fillStyle = '#d8ccff';
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
+    }
+    if (!reduced) requestAnimationFrame(draw);
+  })();
+})();
+
+/* scroll reveal + counters */
+const count = el => {
+  const target = +el.dataset.count, t0 = performance.now(), dur = 1400;
+  (function tick(t) {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(target * e).toLocaleString('en-US');
+    if (k < 1) requestAnimationFrame(tick);
+  })(t0);
+};
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(count);
+  if (e.target.dataset.count) count(e.target);
+  io.unobserve(e.target);
+}), {threshold: .18});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.querySelectorAll('.hero [data-count]').forEach(count);
+
+/* tilt cards */
+if (!reduced) document.querySelectorAll('.tilt').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `perspective(700px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg) translateY(-3px)`;
+  });
+  card.addEventListener('pointerleave', () => card.style.transform = '');
+});
+
+/* interactive tabs */
+const copy = {
+  create: ['Create — start from something, not a blank frame',
+    'starter packs, buttons, cards and currency rows, plus halftone effects you can drop over a frame and remove in one undo step.'],
+  assets: ['Assets — a glyph for every button',
+    'the icon library, insert options and the color palette. search with the word you would say out loud, then insert the tile or apply it to the image you already have selected.'],
+  tools: ['Tools — the small fixes, one place',
+    'batch rename, stroke, shadow, corner radius, snap, nudge and scale conversion, for when the layout is almost right and one thing is off.'],
+  props: ['Props — numbers that move as you type',
+    'live editing of the selected object: position, size, anchor point, rotation, layout order, zindex, visibility — in sync while Studio changes underneath.']
+};
+const title = document.getElementById('tab-title'), text = document.getElementById('tab-text');
+document.querySelectorAll('.tabs button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === btn));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + btn.dataset.tab));
+  [title.textContent, text.textContent] = copy[btn.dataset.tab];
+}));
+
+/* typing search demo + live props numbers */
+const words = ['coins', 'quest', 'sword', 'pumpkin', 'heart'];
+let wi = 0, ci = 0, del = false;
+const typed = document.getElementById('typed');
+setInterval(() => {
+  const w = words[wi];
+  ci += del ? -1 : 1;
+  typed.textContent = w.slice(0, ci);
+  if (!del && ci === w.length) { del = true; ci = w.length + 6; }
+  else if (del && ci <= 0) { del = false; ci = 0; wi = (wi + 1) % words.length; }
+}, 130);
+let tick = 0;
+setInterval(() => {
+  tick++;
+  document.getElementById('f-pos').textContent =
+    (0.5 + Math.sin(tick / 6) * 0.04).toFixed(3) + ', ' + (0.5 + Math.cos(tick / 8) * 0.03).toFixed(3);
+  document.getElementById('f-size').textContent = (320 + Math.round(Math.sin(tick / 5) * 14)) + ' × 180';
+  document.getElementById('f-rot').textContent = Math.round(Math.sin(tick / 9) * 4) + '°';
+}, 700);
+
+/* accent picker */
+document.querySelectorAll('.accent-row button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.accent-row button').forEach(b => b.classList.toggle('on', b === btn));
+  document.documentElement.style.setProperty('--accent', btn.dataset.a);
+  document.documentElement.style.setProperty('--accent2', btn.dataset.b);
+}));
+
+/* icon shelves */
+const shelves = [
+  ['☾', 'game icons', 169, 'currency, weapons, warnings and the everyday game set'],
+  ['✿', 'Food', 18, 'apple to wheat'],
+  ['◆', 'Materials', 20, 'ingots, ores, stone and fabric'],
+  ['♞', 'Halloween', 11, 'pumpkin, ghost, coffin and friends'],
+  ['✦', 'Christmas', 18, 'tree, elf, gingerbread, snow'],
+  ['♡', 'Valentine', 12, 'hearts in every state'],
+  ['♪', 'Events', 10, 'disco ball, calendar, ribbon and more']
+];
+const grid = document.getElementById('shelves'), note = document.getElementById('shelf-note');
+shelves.forEach(([glyph, name, n, desc], i) => {
+  const el = document.createElement('div');
+  el.className = 'shelf reveal' + (i % 3 ? ' d' + (i % 3) : '');
+  el.innerHTML = `<div class="glyph">${glyph}</div><b>${name}</b><span>${n} icons</span>`;
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.shelf').forEach(s => s.classList.toggle('dim', s !== el));
+    note.innerHTML = `<b>${name}</b> — ${n} icons, ${desc}. Open Use, renders on any account.`;
+  });
+  grid.appendChild(el); io.observe(el);
+});
+const track = document.getElementById('marquee');
+const words2 = shelves.map(s => `${s[1]} · ${s[2]}`).concat(['3,145 Material Symbols', 'one undo per edit', 'around your element, never over it', 'beta · by Syntax']);
+track.innerHTML = [...words2, ...words2].map(w => `<span>${w}</span>`).join('');
+</script>
+</body>
+</html>
