@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0714"/><stop offset=".55" stop-color="#17102a"/><stop offset="1" stop-color="#2a1245"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7e43ff"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <rect x="3" y="3" width="1274" height="354" rx="26" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <circle cx="250" cy="180" r="170" fill="url(#glow)"/>
+  <g fill="#e9d5ff"><circle cx="90" cy="70" r="3"/><circle cx="150" cy="300" r="2.5"/><circle cx="430" cy="60" r="2.5"/><circle cx="1120" cy="80" r="3"/><circle cx="1180" cy="290" r="2.5"/><circle cx="1010" cy="320" r="2"/></g>
+  <path d="M330 78a104 104 0 1 0 58 190A124 124 0 0 1 330 78Z" fill="#f5f3ff"/>
+  <path d="M282 258c34-8 58-34 66-72-34 8-58 34-66 72Z" fill="#c084fc"/>
+  <path d="M282 258c22-26 44-50 66-72" stroke="#7e43ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="480" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" fill="#ffffff">MoonUi</text>
+  <g><rect x="484" y="196" width="118" height="38" rx="8" fill="#17102a" stroke="url(#edge)" stroke-width="2"/><circle cx="512" cy="215" r="7" fill="#e879f9"/><text x="530" y="223" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4" fill="#f0abfc">BETA</text></g>
+  <text x="630" y="223" font-family="Segoe UI, Arial, sans-serif" font-size="25" fill="#c4b5fd">a Roblox Studio UI editor by Syntax</text>
+</svg>
