@@ -24,7 +24,7 @@
   <a href="#limits">limits</a>
 </p>
 
-<p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
+<p align="center"><img src="logo/stats.svg" alt="3,145 Material Symbols, 258 custom icons, 4 tabs, 1 undo per edit" width="100%"></p>
 
 MoonUi puts the everyday UI work in one place. insert a ready-made screen, search an icon, fix the anchor, nudge the position, and keep going, without digging through Explorer for every small change.
 
@@ -54,6 +54,16 @@ MoonUi puts the everyday UI work in one place. insert a ready-made screen, searc
   </tr>
 </table>
 
+<p align="center"><img src="logo/showcase.svg" alt="The MoonUi panel beside a selected frame, with the floating editor around it and properties to the side" width="100%"></p>
+
+## a minute with MoonUi
+
+| | |
+|---|---|
+| **1 · pick** | select any frame, button or image in the viewport. the floating editor appears around it, never over it |
+| **2 · change** | search an icon by the word you would say out loud, swap it in, nudge, anchor, rename in a batch |
+| **3 · done** | every change is one undo step, and clearing the selection makes the editor disappear |
+
 <p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
 ## inside the beta
@@ -70,6 +80,8 @@ MoonUi puts the everyday UI work in one place. insert a ready-made screen, searc
 **3,145 Material Symbols** in Round and Regular, searchable with game words, so `coins`, `quest` or `sword` find the right glyph even when the official name is something else. pick a tile, then insert it or apply it to the image you already have selected.
 
 on top of that, **258 custom game icons** ship inside the plugin as Open Use images:
+
+<p align="center"><img src="logo/shelves.svg" alt="258 custom icons on seven shelves: game icons 169, Food 18, Materials 20, Halloween 11, Christmas 18, Valentine 12, Events 10" width="100%"></p>
 
 | shelf | what is on it |
 |---|---|
