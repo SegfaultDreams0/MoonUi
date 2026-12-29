@@ -16,13 +16,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.8.22--beta-7e43ff?style=for-the-badge" alt="version 3.8.22-beta">
+  <img src="https://img.shields.io/badge/version-3.8.31--beta-7e43ff?style=for-the-badge" alt="version 3.8.31-beta">
   <img src="https://img.shields.io/badge/Roblox_Studio-plugin-17102a?style=for-the-badge" alt="Roblox Studio plugin">
   <img src="https://img.shields.io/badge/custom_icons-258-ec4899?style=for-the-badge" alt="258 custom icons">
   <img src="https://img.shields.io/badge/Material_Symbols-3%2C145-c026d3?style=for-the-badge" alt="3,145 Material Symbols">
 </p>
 
 <p align="center">
+  <a href="#screenshots">screenshots</a> ·
   <a href="#inside-the-beta">inside the beta</a> ·
   <a href="#the-icon-library">icon library</a> ·
   <a href="#install">install</a> ·
@@ -66,6 +67,25 @@ MoonUi puts the everyday UI work in one place. insert a ready-made screen, searc
 | **1 · pick** | select any frame, button or image in the viewport. the floating editor appears around it, never over it |
 | **2 · change** | search an icon by the word you would say out loud, swap it in, nudge, anchor, rename in a batch |
 | **3 · done** | every change is one undo step, and clearing the selection makes the editor disappear |
+
+<p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
+
+## screenshots
+
+<p align="center"><img src="screenshots/showcase-wide.svg" alt="MoonUi floating editor, custom icons and color picker in Studio" width="100%"></p>
+
+<p align="center"><img src="screenshots/showcase-panel.svg" alt="MoonUi panel Create Assets Tools and natural icons" width="100%"></p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/floating-editor.svg" alt="MoonUi floating editor around a frame" width="100%"><br><sub>around your element, never over it</sub></td>
+    <td width="50%" valign="top"><img src="screenshots/icons-custom.svg" alt="MoonUi custom icons" width="100%"><br><sub>custom icons</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/color-picker.svg" alt="MoonUi color picker" width="100%"><br><sub>color picker</sub></td>
+    <td width="50%" valign="top"><img src="screenshots/icons-natural.svg" alt="MoonUi natural icons" width="100%"><br><sub>natural icons</sub></td>
+  </tr>
+</table>
 
 <p align="center"><img src="logo/divider.svg" alt="" width="100%"></p>
 
